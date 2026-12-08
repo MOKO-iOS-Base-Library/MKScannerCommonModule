@@ -1,6 +1,15 @@
 {
-  "originHash" : "911076fafde9591a5c986140952b53f434d4f054f864582f75ecd98e0598ad3a",
+  "originHash" : "312430d3c26fa1a3ecd9285fa336e36be98148157e117045b6bacd1e5f32fd99",
   "pins" : [
+    {
+      "identity" : "fmdb",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ccgus/fmdb.git",
+      "state" : {
+        "revision" : "1227a3fa2b9916bfd75fe380eb45cd210e69e251",
+        "version" : "2.7.12"
+      }
+    },
     {
       "identity" : "mkbasemodulelibrary",
       "kind" : "remoteSourceControl",

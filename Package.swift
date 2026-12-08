@@ -15,6 +15,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKBaseModuleLibrary.git", from: "2.2.21"),
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKCustomUIModule.git", from: "2.1.17"),
+        .package(url: "https://github.com/ccgus/fmdb.git", from: "2.7.0"),
     ],
     targets: [
         .target(
@@ -22,6 +23,7 @@ let package = Package(
             dependencies: [
                 "MKBaseModuleLibrary",
                 "MKCustomUIModule",
+                .product(name: "FMDB", package: "fmdb"),
             ],
             path: "MKScannerCommonModule",
             exclude: [
@@ -59,7 +61,10 @@ let package = Package(
                 .headerSearchPath("Classes/BleModule/Pages/ServerForDevicePage/Protocol"),
                 .headerSearchPath("Classes/BleModule/Pages/ServerForDevicePage/View"),
                 .headerSearchPath("Classes/DeviceModel"),
+                .headerSearchPath("Classes/DatabaseManager"),
                 .headerSearchPath("Classes/Expand"),
+                .headerSearchPath("Classes/Expand/Pages"),
+                .headerSearchPath("Classes/Expand/Pages/ConnectSuccessPage"),
                 .headerSearchPath("Classes/Expand/ExcelManager"),
                 .headerSearchPath("Classes/Expand/ExcelManager/libxlsxwriter"),
                 .headerSearchPath("Classes/Expand/ExcelManager/libxlsxwriter/include"),

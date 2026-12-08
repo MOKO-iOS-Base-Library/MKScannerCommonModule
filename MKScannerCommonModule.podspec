@@ -158,6 +158,26 @@ Pod::Spec.new do |s|
   end
   
   # ==========================================================
+  # 设备数据库模块
+  # ==========================================================
+  s.subspec 'DatabaseManager' do |ss|
+    ss.source_files = 'MKScannerCommonModule/Classes/DatabaseManager/**'
+    ss.dependency 'FMDB'
+    ss.dependency 'MKBaseModuleLibrary'
+  end
+
+  # ==========================================================
+  # 添加设备成功页面
+  # ==========================================================
+  s.subspec 'ConnectSuccessPage' do |ss|
+    ss.source_files = 'MKScannerCommonModule/Classes/Expand/Pages/ConnectSuccessPage/**'
+    ss.dependency 'MKBaseModuleLibrary'
+    ss.dependency 'MKCustomUIModule'
+    ss.dependency 'MLInputDodger'
+    ss.dependency 'MKScannerCommonModule/MQTTModule/BaseController'
+  end
+  
+  # ==========================================================
   # 蓝牙模块
   # ==========================================================
   s.subspec 'BleModule' do |ss|
