@@ -14,6 +14,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKBaseModuleLibrary.git", from: "2.2.21"),
+        .package(url: "https://github.com/MOKO-iOS-Base-Library/MKBaseMQTTModule.git", from: "0.0.11"),
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKCustomUIModule.git", from: "2.1.17"),
         .package(url: "https://github.com/ccgus/fmdb.git", from: "2.7.0"),
     ],
@@ -22,6 +23,7 @@ let package = Package(
             name: "MKScannerCommonModule",
             dependencies: [
                 "MKBaseModuleLibrary",
+                "MKBaseMQTTModule",
                 "MKCustomUIModule",
                 .product(name: "FMDB", package: "fmdb"),
             ],
@@ -268,6 +270,9 @@ let package = Package(
                 .headerSearchPath("Classes/MQTTModule/Pages/ManageBleModules/CommonPage/THDataSampleRatePage"),
                 .headerSearchPath("Classes/MQTTModule/Pages/ManageBleModules/CommonPage/THDataSampleRatePage/Controller"),
                 .headerSearchPath("Classes/MQTTModule/Pages/ManageBleModules/CommonPage/THDataSampleRatePage/Protocol"),
+                .headerSearchPath("Classes/MQTTModule/Pages/ServerForAppPage"),
+                .headerSearchPath("Classes/MQTTModule/Pages/ServerForAppPage/Controller"),
+                .headerSearchPath("Classes/MQTTModule/Pages/ServerForAppPage/Protocol"),
                 .headerSearchPath("Classes/MQTTModule/Pages/Settings"),
                 .headerSearchPath("Classes/MQTTModule/Pages/Settings/AdvBeaconPage"),
                 .headerSearchPath("Classes/MQTTModule/Pages/Settings/AdvBeaconPage/Controller"),
