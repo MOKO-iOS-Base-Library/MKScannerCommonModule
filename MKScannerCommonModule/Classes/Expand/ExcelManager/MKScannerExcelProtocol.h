@@ -88,5 +88,13 @@
 
 @property (nonatomic, copy)NSString *lwtPayload;
 
+@optional
+
+/// 蓝牙广播数据上报Qos，0、1、2，对应指令0X35
+@property (nonatomic, assign)NSInteger advPublishQos;
+
+/// 历史温湿度数据上报Qos，0、1、2，对应指令0X36
+@property (nonatomic, assign)NSInteger thLoggerQos;
+
 @end
 

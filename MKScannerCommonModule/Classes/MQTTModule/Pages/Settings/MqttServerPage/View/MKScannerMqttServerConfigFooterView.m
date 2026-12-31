@@ -13,7 +13,7 @@
 #import "MKMacroDefines.h"
 #import "NSString+MKAdd.h"
 
-#import "MKMQTTGeneralParamsView.h"
+#import "MKScannerMQTTGeneralParamsView.h"
 
 #import "MKScannerMqttServerSSLView.h"
 #import "MKScannerMqttServerSettingView.h"
@@ -28,7 +28,7 @@ static CGFloat const settingViewHeight = 130.f;
 static CGFloat const defaultScrollViewHeight = 320.f;
 
 @interface MKScannerMqttServerConfigFooterView ()<UIScrollViewDelegate,
-MKMQTTGeneralParamsViewDelegate,
+MKScannerMQTTGeneralParamsViewDelegate,
 MKMQTTUserCredentialsViewDelegate,
 MKScannerMqttServerSSLViewDelegate,
 MKScannerMqttServerSettingViewDelegate,
@@ -48,7 +48,7 @@ MKScannerMqttServerLwtViewDelegate>
 
 @property (nonatomic, strong)UIView *containerView;
 
-@property (nonatomic, strong)MKMQTTGeneralParamsView *generalView;
+@property (nonatomic, strong)MKScannerMQTTGeneralParamsView *generalView;
 
 @property (nonatomic, strong)MKMQTTUserCredentialsView *credentialsView;
 
@@ -152,22 +152,35 @@ MKScannerMqttServerLwtViewDelegate>
     [self loadButtonUI];
 }
 
-#pragma mark - MKMQTTGeneralParamsViewDelegate
-- (void)mk_mqtt_generalParams_cleanSessionStatusChanged:(BOOL)isOn {
+#pragma mark - MKScannerMQTTGeneralParamsViewDelegate
+- (void)mk_scanner_mqtt_generalParams_cleanSessionStatusChanged:(BOOL)isOn {
     if ([self.delegate respondsToSelector:@selector(mk_scanner_mqtt_serverForDevice_switchStatusChanged:statusID:)]) {
         [self.delegate mk_scanner_mqtt_serverForDevice_switchStatusChanged:isOn statusID:0];
     }
 }
 
-- (void)mk_mqtt_generalParams_qosChanged:(NSInteger)qos {
+/// qosType 0:Config CMD Qos(0X27)   1:ADV Publish Qos(0X35)   2:TH Logger Report Qos(0X36)
+- (void)mk_scanner_mqtt_generalParams_qosChanged:(NSInteger)qos qosType:(NSInteger)qosType {
+    NSInteger qosID = 0;
+    if (qosType == 1) {
+        qosID = 2;
+    }else if (qosType == 2) {
+        qosID = 3;
+    }
     if ([self.delegate respondsToSelector:@selector(mk_scanner_mqtt_serverForDevice_qosChanged:qosID:)]) {
-        [self.delegate mk_scanner_mqtt_serverForDevice_qosChanged:qos qosID:0];
+        [self.delegate mk_scanner_mqtt_serverForDevice_qosChanged:qos qosID:qosID];
     }
 }
 
-- (void)mk_mqtt_generalParams_KeepAliveChanged:(NSString *)keepAlive {
+- (void)mk_scanner_mqtt_generalParams_keepAliveChanged:(NSString *)keepAlive {
     if ([self.delegate respondsToSelector:@selector(mk_scanner_mqtt_serverForDevice_textFieldValueChanged:textID:)]) {
         [self.delegate mk_scanner_mqtt_serverForDevice_textFieldValueChanged:keepAlive textID:0];
+    }
+}
+
+- (void)mk_scanner_mqtt_generalParams_advancedStatusChanged:(BOOL)isOn {
+    if ([self.delegate respondsToSelector:@selector(mk_scanner_mqtt_serverForDevice_switchStatusChanged:statusID:)]) {
+        [self.delegate mk_scanner_mqtt_serverForDevice_switchStatusChanged:isOn statusID:4];
     }
 }
 
@@ -331,10 +344,12 @@ MKScannerMqttServerLwtViewDelegate>
     if (!_dataModel || ![_dataModel isKindOfClass:MKScannerMqttServerConfigFooterViewModel.class]) {
         return;
     }
-    MKMQTTGeneralParamsViewModel *generalModel = [[MKMQTTGeneralParamsViewModel alloc] init];
-    generalModel.clean = _dataModel.cleanSession;
-    generalModel.qos = _dataModel.qos;
+    MKScannerMQTTGeneralParamsViewModel *generalModel = [[MKScannerMQTTGeneralParamsViewModel alloc] init];
+    generalModel.cleanSession = _dataModel.cleanSession;
+    generalModel.cmdQos = _dataModel.qos;
+    generalModel.advPublishQos = _dataModel.advPublishQos;
     generalModel.keepAlive = _dataModel.keepAlive;
+    generalModel.thLoggerQos = _dataModel.thLoggerQos;
     self.generalView.dataModel = generalModel;
     
     MKMQTTUserCredentialsViewModel *credentialsViewModel = [[MKMQTTUserCredentialsViewModel alloc] init];
@@ -462,9 +477,9 @@ MKScannerMqttServerLwtViewDelegate>
     return _generalButton;
 }
 
-- (MKMQTTGeneralParamsView *)generalView {
+- (MKScannerMQTTGeneralParamsView *)generalView {
     if (!_generalView) {
-        _generalView = [[MKMQTTGeneralParamsView alloc] init];
+        _generalView = [[MKScannerMQTTGeneralParamsView alloc] init];
         _generalView.delegate = self;
     }
     return _generalView;

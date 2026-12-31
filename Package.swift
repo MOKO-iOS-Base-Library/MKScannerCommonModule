@@ -90,6 +90,7 @@ let package = Package(
                 .headerSearchPath("Classes/Expand/View/BXPButtonAccHeaderView"),
                 .headerSearchPath("Classes/Expand/View/EasyShowView"),
                 .headerSearchPath("Classes/Expand/View/FilterCell"),
+                .headerSearchPath("Classes/Expand/View/GeneralParamsView"),
                 .headerSearchPath("Classes/Expand/View/HistoricalTHDataHeaderView"),
                 .headerSearchPath("Classes/Expand/View/ManagerBleDeviceView"),
                 .headerSearchPath("Classes/Expand/View/MKGWFilterCell"),

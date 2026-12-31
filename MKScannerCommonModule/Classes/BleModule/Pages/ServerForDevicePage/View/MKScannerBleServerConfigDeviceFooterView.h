@@ -16,6 +16,10 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, assign)NSInteger qos;
 
+@property (nonatomic, assign)NSInteger advPublishQos;
+
+@property (nonatomic, assign)NSInteger thLoggerQos;
+
 @property (nonatomic, copy)NSString *keepAlive;
 
 @property (nonatomic, copy)NSString *userName;
@@ -49,7 +53,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// 用户改变了开关状态
 /// @param isOn isOn
-/// @param statusID 0:cleanSession   1:ssl   2:lwtStatus  3:lwtRetain
+/// @param statusID 0:cleanSession   1:ssl   2:lwtStatus  3:lwtRetain   4:advanced
 - (void)mk_scanner_mqtt_serverForDevice_switchStatusChanged:(BOOL)isOn statusID:(NSInteger)statusID;
 
 /// 输入框内容发生了改变
@@ -59,7 +63,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// Qos发生改变
 /// @param qos qos
-/// @param qosID 0:qos   1:lwtQos
+/// @param qosID 0:qos   1:lwtQos   2:advPublishQos   3:thLoggerQos
 - (void)mk_scanner_mqtt_serverForDevice_qosChanged:(NSInteger)qos qosID:(NSInteger)qosID;
 
 /// 用户选择了加密方式

@@ -288,6 +288,22 @@ MKScannerImportServerControllerDelegate>
         self.sslParamsModel.lwtQos = qos;
         return;
     }
+    if (qosID == 2) {
+        //advPublishQos，0X35
+        if ([self.protocol respondsToSelector:@selector(setAdvPublishQos:)]) {
+            self.protocol.advPublishQos = qos;
+        }
+        self.sslParamsModel.advPublishQos = qos;
+        return;
+    }
+    if (qosID == 3) {
+        //thLoggerQos，0X36
+        if ([self.protocol respondsToSelector:@selector(setThLoggerQos:)]) {
+            self.protocol.thLoggerQos = qos;
+        }
+        self.sslParamsModel.thLoggerQos = qos;
+        return;
+    }
 }
 
 /// 用户选择了加密方式
@@ -627,6 +643,12 @@ MKScannerImportServerControllerDelegate>
 - (void)loadFooterViewDatas {
     self.sslParamsModel.cleanSession = self.protocol.cleanSession;
     self.sslParamsModel.qos = self.protocol.qos;
+    if ([self.protocol respondsToSelector:@selector(advPublishQos)]) {
+        self.sslParamsModel.advPublishQos = self.protocol.advPublishQos;
+    }
+    if ([self.protocol respondsToSelector:@selector(thLoggerQos)]) {
+        self.sslParamsModel.thLoggerQos = self.protocol.thLoggerQos;
+    }
     self.sslParamsModel.keepAlive = self.protocol.keepAlive;
     self.sslParamsModel.userName = self.protocol.userName;
     self.sslParamsModel.password = self.protocol.password;
